@@ -1,0 +1,6 @@
+{
+  "name": "Sindh Jobs",
+  "description": "Verified, AI-powered job portal for Sindh, Pakistan covering Sindh Government, SPSC, STS/IBA Sukkur, Education, Health, Police, and Private sector vacancies across all 30 districts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

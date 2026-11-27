@@ -1,0 +1,18 @@
+name: Daily Sindh Jobs 4AM PKT Automation Scan
+
+on:
+  schedule:
+    # 23:00 UTC = 04:00 AM Pakistan Standard Time (Asia/Karachi)
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Sindh Jobs Server Automation Scan
+        if: ${{ secrets.APP_URL != '' && secrets.NETLIFY_CRON_SECRET != '' }}
+        run: |
+          curl -fsS -X POST "${{ secrets.APP_URL }}/api/automation/cron" \
+            -H "Authorization: Bearer ${{ secrets.NETLIFY_CRON_SECRET }}" \
+            -H "Content-Type: application/json"
